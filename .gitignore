@@ -1,0 +1,6 @@
+build/
+third_party/
+__pycache__/
+*.vcd
+*.fst
+obj_dir/

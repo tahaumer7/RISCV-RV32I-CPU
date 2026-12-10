@@ -1,0 +1,143 @@
+{
+  "geomean_cpi": {
+    "static-NT": 1.3020427555787994,
+    "BTFN": 1.2333242229735921,
+    "bimodal": 1.08955789115874,
+    "gshare": 1.0815688071919127,
+    "gshare+RAS": 1.0778719235466678,
+    "bimodal (small)": 1.0962826174253444,
+    "gshare+RAS (small)": 1.0940028033786426
+  },
+  "synth": {
+    "single-cycle": {
+      "config": "single-cycle",
+      "LUT4": "2204",
+      "FF": "33",
+      "LUTRAM": "32",
+      "BRAM": "0",
+      "CARRY": "127",
+      "gate_equiv": "16700",
+      "ff_generic": "1025",
+      "slices_TRELLIS_COMB": "2688",
+      "fmax_mhz_median": "63.29914855957031",
+      "fmax_mhz_all": "65.1 63.3 62.8"
+    },
+    "static-NT": {
+      "config": "static-NT",
+      "LUT4": "2371",
+      "FF": "453",
+      "LUTRAM": "32",
+      "BRAM": "0",
+      "CARRY": "158",
+      "gate_equiv": "20608",
+      "ff_generic": "1445",
+      "slices_TRELLIS_COMB": "2925",
+      "fmax_mhz_median": "52.859710693359375",
+      "fmax_mhz_all": "52.4 54.1 52.9"
+    },
+    "BTFN": {
+      "config": "BTFN",
+      "LUT4": "2353",
+      "FF": "453",
+      "LUTRAM": "32",
+      "BRAM": "0",
+      "CARRY": "174",
+      "gate_equiv": "20485",
+      "ff_generic": "1445",
+      "slices_TRELLIS_COMB": "2943",
+      "fmax_mhz_median": "50.96320343017578",
+      "fmax_mhz_all": "49.7 51.7 51.0"
+    },
+    "bimodal": {
+      "config": "bimodal",
+      "LUT4": "2027",
+      "FF": "631",
+      "LUTRAM": "68",
+      "BRAM": "2",
+      "CARRY": "174",
+      "gate_equiv": "61481",
+      "ff_generic": "5784",
+      "slices_TRELLIS_COMB": "2833",
+      "fmax_mhz_median": "46.01932907104492",
+      "fmax_mhz_all": "43.9 46.0 46.5"
+    },
+    "gshare": {
+      "config": "gshare",
+      "LUT4": "2051",
+      "FF": "647",
+      "LUTRAM": "68",
+      "BRAM": "2",
+      "CARRY": "190",
+      "gate_equiv": "61574",
+      "ff_generic": "5806",
+      "slices_TRELLIS_COMB": "2893",
+      "fmax_mhz_median": "47.63946533203125",
+      "fmax_mhz_all": "47.6 49.1 47.5"
+    },
+    "gshare+RAS": {
+      "config": "gshare+RAS",
+      "LUT4": "2663",
+      "FF": "909",
+      "LUTRAM": "68",
+      "BRAM": "2",
+      "CARRY": "189",
+      "gate_equiv": "65123",
+      "ff_generic": "6068",
+      "slices_TRELLIS_COMB": "3503",
+      "fmax_mhz_median": "44.243873596191406",
+      "fmax_mhz_all": "44.3 43.1 44.2"
+    },
+    "bimodal (small)": {
+      "config": "bimodal (small)",
+      "LUT4": "2009",
+      "FF": "516",
+      "LUTRAM": "56",
+      "BRAM": "0",
+      "CARRY": "190",
+      "gate_equiv": "32636",
+      "ff_generic": "2596",
+      "slices_TRELLIS_COMB": "2779",
+      "fmax_mhz_median": "48.985992431640625",
+      "fmax_mhz_all": "49.0 46.8 49.6"
+    },
+    "gshare+RAS (small)": {
+      "config": "gshare+RAS (small)",
+      "LUT4": "2070",
+      "FF": "664",
+      "LUTRAM": "56",
+      "BRAM": "0",
+      "CARRY": "205",
+      "gate_equiv": "34004",
+      "ff_generic": "2744",
+      "slices_TRELLIS_COMB": "2874",
+      "fmax_mhz_median": "47.42033386230469",
+      "fmax_mhz_all": "47.4 50.4 45.3"
+    }
+  },
+  "coremark_cycles": {
+    "coremark": {
+      "static-NT": 3167528,
+      "BTFN": 2989969,
+      "bimodal": 2623064,
+      "gshare": 2644518,
+      "gshare+RAS": 2607648,
+      "single-cycle": 2239761
+    },
+    "coremark_swap": {
+      "static-NT": 2698424,
+      "BTFN": 2590687,
+      "bimodal": 2306879,
+      "gshare": 2290391,
+      "gshare+RAS": 2255655,
+      "single-cycle": 1945557
+    },
+    "coremark_bmul": {
+      "static-NT": 2576270,
+      "BTFN": 2535325,
+      "bimodal": 2298748,
+      "gshare": 2251902,
+      "gshare+RAS": 2217180,
+      "single-cycle": 2081943
+    }
+  }
+}

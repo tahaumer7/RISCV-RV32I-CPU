@@ -1,0 +1,6 @@
+sim_single: 41/41 tests passed
+sim_pipe_bp0: 41/41 tests passed
+sim_pipe_bp1: 41/41 tests passed
+sim_pipe_bp2: 41/41 tests passed
+sim_pipe_bp3: 41/41 tests passed
+sim_pipe_bp4: 41/41 tests passed

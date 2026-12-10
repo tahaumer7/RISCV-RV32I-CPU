@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q iverilog verilator gcc-riscv64-unknown-elf
+      - name: Fetch riscv-tests and CoreMark (pinned)
+        run: bash tools/fetch_third_party.sh
+      - name: riscv-tests rv32ui on the single-cycle core
+        run: make test-single
+      - name: riscv-tests rv32ui on the pipeline, all 5 branch schemes
+        run: make test-pipe-all
+      - name: Random differential test vs ISS (100 programs x 6 cores)
+        run: make diff SEEDS=0:100
+      - name: Benchmarks build and self-check (gshare+RAS)
+        run: make bench-quick
