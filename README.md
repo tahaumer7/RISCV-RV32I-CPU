@@ -32,7 +32,7 @@ Each scheme is measured for cycles per instruction (CPI), with every stall cycle
 |---|---|
 | **Correctness** | 41/41 `rv32ui` tests pass on all 6 core configurations. 3,000 random-program runs match the ISS exactly: every retired instruction's PC, result and memory write. |
 | **IPC gain** | Dynamic prediction lowers geomean CPI from **1.302** (static not-taken) to **1.078** (gshare + RAS), so **17% fewer cycles**. |
-| **Fmax cost** | On a Lattice ECP5, the fetch-stage BTB lookup lowers Fmax from **52.9 to 44.2 MHz** (−16%). As a result, the full-size predictors gain only 1–8% in real throughput. |
+| **Fmax cost** | On a Lattice ECP5, Fmax falls from **52.9 to 44.2 MHz** (−16%). The extra delay comes from checking predicted targets (a 32-bit compare after the target adder) on the redirect path, and from the RAS repair logic. As a result, the full-size predictors gain only 1–8% in real throughput. |
 | **Best performance per logic** | A **small bimodal predictor** (16-entry BTB, 64 counters): CPI is within 1.7% of the best, at about half the size of the 64/256-entry predictors. It has the highest throughput: **44.7 MIPS vs 40.6** for static not-taken (+10%). |
 | **Software multiply** | On CoreMark, **86.5% of all mispredictions** come from libgcc's software multiply (RV32I has no `MUL`). A short multiply rewrite cuts CoreMark cycles by **15%**. Upgrading the predictor from bimodal to gshare + RAS saves only 0.6% on CoreMark. |
 
@@ -203,7 +203,9 @@ How the size and speed figures were produced:
 
 - **Gate equivalents** come from Yosys generic synthesis with every table flattened to flip-flops (NAND2 = NOR2 = 1, NOT = 0.5, flip-flop = 6). This is a technology-neutral size, like an ASIC estimate.
 - **LUT4 / FF / LUT-RAM / BRAM / Fmax** are for a Lattice ECP5 LFE5U-25F with nextpnr, taking the median of 3 placement seeds (spread about ±2 MHz).
-- On the FPGA, the BTB and counters fit in LUT-RAM and block RAM, so predictors add little logic. The real cost is the BTB read in the next-PC path, which is where Fmax drops.
+- On the FPGA, the BTB and counters fit in LUT-RAM and block RAM, so predictors add little logic. The real cost is timing. The nextpnr critical paths show where:
+  - static not-taken: forwarding → branch compare → flush;
+  - with a BTB: the ID or EX check that the predicted target equals the computed target (target adder → 32-bit compare → redirect), plus, for gshare + RAS, the RAS repair multiplexer.
 
 **Answer to the research question.** IPC alone says "use the biggest gshare + RAS". Once size and the Fmax penalty are included, the answer changes. A small bimodal predictor (16-entry BTB, 64 counters) is within 1.7% of the best CPI, at about half the size of the full-size predictors. It also gives the highest measured throughput (44.7 MIPS, +10% over static not-taken). The full-size gshare + RAS has the lowest CPI but the lowest Fmax among the dynamic schemes.
 
@@ -306,7 +308,7 @@ vvp -n build/sim_pipe_bp4 +hex=build/bench/coremark.hex +trace=trace.txt +mispre
 - Fmax is a post-place-and-route estimate for one FPGA family, not measured on a board.
 - CoreMark is run for 3 iterations in simulation. It is not a valid certified CoreMark score.
 - Next steps:
-  - pipeline the BTB lookup over two fetch stages (as in RVCoreP) to recover the lost Fmax;
+  - take the 32-bit target check off the redirect path to recover the lost Fmax: for direct branches a tag-matched BTB target is always correct, so only the direction needs checking;
   - add the M extension and re-run the study, which should remove the `__mulsi3` effect;
   - try a tournament predictor;
   - bring up the core on an ECP5 board.
